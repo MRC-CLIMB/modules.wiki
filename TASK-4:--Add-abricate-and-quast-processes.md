@@ -1,4 +1,4 @@
-Background reading: https://www.nextflow.io/docs/latest/operator.html#grouptuple
+Background reading: https://www.nextflow.io/docs/latest/operator.html#collect
 
 Take a look at the structure of the current workflow, and try to add the processes from `modules/abricate.nf` and `modules/quast.nf` to the workflow
 
