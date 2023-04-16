@@ -18,3 +18,6 @@ In `main.nf` create a channel for the kraken2 database files. This time use the 
 ## Step 3: Add the kraken2 process to the workflow
 
 Add the kraken2 process defined in `modules/kraken2.nf` to the main workflow. Kraken2 will take 2 input channels: the output from trimgalore `trimgalore_out`, and the kraken2 database channel from step 2. The operator `.toList()` is needed for the kraken2 database channel (this will emit the kraken2 database files as a single item).
+
+##
+Once you've completed the above steps, try running the workflow again. Your workflow should now resemble the second figure in https://github.com/MRC-CLIMB/modules/wiki/Introduction-to-Nextflow-Tutorial
