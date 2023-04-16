@@ -26,7 +26,7 @@ Hint: Take a look at the example in https://www.nextflow.io/docs/latest/channel.
 In Nextflow, data is passed to processes using channels. An input channel for paired fastqs takes the following general form:
 ```
 Channel.fromFilePairs(INPUT_PATH, OPTIONS)
-              .set{ CHANNEL_NAME }
+       .set{ CHANNEL_NAME }
 ```
 where
 * **CHANNEL_NAME:** Set a name for the channel.
