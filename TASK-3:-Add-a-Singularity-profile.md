@@ -7,10 +7,10 @@ Similarly, to the docker profile defined in the `nextflow.config`, we’re next 
 
 Declare a `singularity{}` profile in `nextflow.config`. Add in the following settings (with flags set to true):
 ```
-enabled
-autoMounts
+singularity.enabled
+singularity.autoMounts
 ```
 
-We also want to define a `cacheDir` for Singularity. Singularity images take the form of .sif files, by default Nextflow will cache these images files in the `work` directory. Instead use the `cacheDir` setting to set the cache location to `${baseDir}/singularity`. If you check the contents of `${baseDir}/singularity`, you’ll see the .sif image files (these have previously been converted from the original docker images by Nextflow/Singularity).
+We also want to define a `singularity.cacheDir` for Singularity. Singularity images take the form of .sif files, by default Nextflow will cache these images files in the `work` directory. Instead use the `cacheDir` setting to set the cache location to `${baseDir}/singularity`. If you check the contents of `${baseDir}/singularity`, you’ll see the .sif image files (these have previously been converted from the original docker images by Nextflow/Singularity).
 
 Try running the pipeline again (remember to use `-bg` and redirect `STDOUT` to an output file), only this time set the profile to `singularity`
