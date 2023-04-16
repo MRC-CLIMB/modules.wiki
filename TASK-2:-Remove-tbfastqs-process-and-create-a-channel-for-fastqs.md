@@ -1,3 +1,5 @@
+Background reading: https://www.nextflow.io/docs/latest/channel.html#fromfilepairs
+
 The test-pipeline pulls a pair of fastqs from the ENA for testing purposes. In the real world, we would want to pass a directory containing fastq files to the workflow.
 
 ## Step 1: Remove tbfastqs process from main.nf
