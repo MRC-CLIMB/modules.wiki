@@ -4,7 +4,7 @@ The test-pipeline pulls a pair of fastqs from the ENA for testing purposes. In t
 
 ## Step 1: Remove tbfastqs process from main.nf
 
-Remove the `include` statement for tbfastqs and remove the tbfastqs process from the workflow itself. 
+Open the `main.nf` file in text editor, e.g. `nano main.nf`. Remove the `include` statement for tbfastqs and remove the tbfastqs process from the workflow itself. 
 
 
 ## Step 2: Add a parameter to the nextflow.config for the input fastq directory
