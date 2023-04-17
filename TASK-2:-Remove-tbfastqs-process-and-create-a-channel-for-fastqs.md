@@ -25,7 +25,7 @@ Hint: Take a look at the example in https://www.nextflow.io/docs/latest/channel.
 
 ## Step 3: Add a Channel for the input fastqs
 
-In Nextflow, data is passed to processes using channels. An input channel for paired fastqs takes the following general form:
+In main.nf, add a channel for the input fastqs. In Nextflow, data is passed to processes using channels. An input channel for paired fastqs takes the following general form:
 ```
 Channel.fromFilePairs(INPUT_PATH, OPTIONS)
        .set{ CHANNEL_NAME }
