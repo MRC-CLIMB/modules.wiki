@@ -34,7 +34,7 @@ where
 * **CHANNEL_NAME:** Set a name for the channel.
 
 * **INPUT_PATH:** This should be the parameter you set in the config in Step 2.
-To call a parameter in the main script we use `${params.PARAM_NAME}`, substituting in the parameter name you set in Step 2.	
+To call a parameter in the main script we use `"${params.PARAM_NAME}"`, substituting in the parameter name you set in Step 2.	
 
 * **OPTIONS:** Add in any options. For this workflow, we want to add in the option `flat: true`,
 to match the cardinality set in the input declaration for the trimgalore module `tuple val(dataset_id), path(forward), path(reverse)`
