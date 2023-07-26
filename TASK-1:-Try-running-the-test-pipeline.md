@@ -27,9 +27,11 @@ Nextflow uses input and output channels to pass data and files between processes
 
 Navigate to the directory containing the test pipeline `/home/ubuntu/modules/test-pipeline`. You’ll see three sub-directories: `test-fastqs`, `singularity`, and `kraken2` (more on these later), and two files: the pipeline itself `main.nf` and a config file `nextflow.config`.
 
-Take a look at the contents of these files using `cat`. In `main.nf`, you’ll see a short workflow is defined as in the first figure in https://github.com/MRC-CLIMB/modules/wiki/Introduction-to-Nextflow-Tutorial, which uses processes from the module files found in `/home/ubuntu/modules/modules`, imported using include. Channels are used to pass the input and output data between the processes. In `nextflow.config`, you’ll see a parameter for the output results directory has been defined.
+Take a look at the contents of these files using `cat`. In `main.nf`, you’ll see a short workflow is defined as in the first figure in https://github.com/MRC-CLIMB/modules/wiki/Introduction-to-Nextflow-Tutorial, which uses processes from the module files found in `/home/ubuntu/modules/modules`, imported using include. Channels are used to pass the input and output data between the processes. 
 
-First we will need to add a docker profile to the `nextflow.config`:
+In `nextflow.config`, you’ll see a parameter for the output results directory needs to be defined.
+
+We will also add a docker profile to the `nextflow.config`:
 ```
 docker {
 
