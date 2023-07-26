@@ -1,1 +1,1 @@
-Welcome to the modules wiki!
+The tutorial in this wiki was designed for the BIT106 module as part of Cardiff University's MSc in Big Data Biology
