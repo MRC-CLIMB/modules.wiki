@@ -8,7 +8,7 @@ Kraken2 requires as input a reference database in order to assign species IDs to
 ## Step 1: Add a parameter for the path to the kraken2 database
 Add a new parameter to the `nextflow.config` for the kraken2 database path
 
-The path to the kraken2 database can be found at `/home/ubuntu/modules/test-pipeline/kraken2`. The kraken2 database files have the extension `.k2d`, use this information to construct a parameter for the kraken2 database path.
+The path to the kraken2 database can be found at `/home/ubuntu/resources/kraken2`. The kraken2 database files have the extension `.k2d`, use this information to construct a parameter for the kraken2 database path.
 
 
 ## Step 2: Create a channel for the database 
