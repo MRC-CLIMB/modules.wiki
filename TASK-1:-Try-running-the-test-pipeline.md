@@ -1,7 +1,14 @@
 Background reading: https://www.nextflow.io/docs/latest/basic.html
 
+There are 2 of you sharing a VM. So please create a new directory for your work, e.g `mkdir yourname`
 
-Navigate to the directory containing the modules `/home/ubuntu/modules/modules`. These module files contain the processes which we’ll use to build the workflow. If you take a look at the files using `cat`, you will see the processes contain the following optional definitions:
+`cd` to your new directory and pull down this github repo
+
+```
+git clone https://github.com/MRC-CLIMB/modules.git
+```
+
+Navigate to the directory containing the modules `modules/modules`. These module files contain the processes which we’ll use to build the workflow. If you take a look at the files using `cat`, e.g. `cat mykrobe.nf`, you will see the processes contain the following optional definitions:
 
 * **Tag:** Custom label for a process (makes it easier to identify a task in the nextflow logs)
 
@@ -25,26 +32,28 @@ And the following needed declarations:
 Nextflow uses input and output channels to pass data and files between processes. These channels define the execution flow of the pipeline. The script string is executed as a Bash script.
 
 
-Navigate to the directory containing the test pipeline `/home/ubuntu/modules/test-pipeline`. You’ll see three sub-directories: `test-fastqs`, `singularity`, and `kraken2` (more on these later), and two files: the pipeline itself `main.nf` and a config file `nextflow.config`.
+Navigate to the directory containing the test pipeline `modules/test-pipeline`. You’ll see two files: the pipeline itself `main.nf` and a config file `nextflow.config`.
 
-Take a look at the contents of these files using `cat`. In `main.nf`, you’ll see a short workflow is defined as in the first figure in https://github.com/MRC-CLIMB/modules/wiki/Introduction-to-Nextflow-Tutorial, which uses processes from the module files found in `/home/ubuntu/modules/modules`, imported using include. Channels are used to pass the input and output data between the processes. 
+Take a look at the contents of these files using `cat`. In `main.nf`, you’ll see a short workflow is defined as in the first figure in https://github.com/MRC-CLIMB/modules/wiki/Introduction-to-Nextflow-Tutorial, which uses processes from the module files found in `modules/modules`, imported using include. Channels are used to pass the input and output data between the processes. 
 
-In `nextflow.config`, you’ll see a parameter for the output results directory needs to be defined.
+Open `nextflow.config` using a text editor, e.g. `nano nextflow.config`, and define the parameter for the output results directory.
 
 We will also add a docker profile to the `nextflow.config`:
 ```
-docker {
+profiles {
+  docker {
 
     docker.enabled = true
     docker.fixOwnership = true
     docker.runOptions = "-u \$(id -u):\$(id -g)"
 
   }
+}
 ```
 Now, try running the pipeline using the docker profile:
 ```
 nextflow run main.nf -profile docker
 ```
 
-Open a new terminal window and ssh back in, If you run `ls /home/ubuntu/modules/test-pipeline`, you’ll see a `work` directory has been created (this is the directory Nextflow uses when running the processes), and an output directory with the results from the pipeline (the `publishDir` declaration in a process identifies which output files from a process should be copied from the `work` directory to the `output` directory)
+Open a new terminal window and ssh back in, If you run `ls` in the `test-pipeline` directory, you’ll see a `work` directory has been created (this is the directory Nextflow uses when running the processes), and an output directory with the results from the pipeline (the `publishDir` declaration in a process identifies which output files from a process should be copied from the `work` directory to the `output` directory)
 
