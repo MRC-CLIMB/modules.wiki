@@ -36,7 +36,7 @@ Navigate to the directory containing the test pipeline `modules/test-pipeline`. 
 
 Take a look at the contents of these files using `cat`. In `main.nf`, you’ll see a short workflow is defined as in the first figure in https://github.com/MRC-CLIMB/modules/wiki/Introduction-to-Nextflow-Tutorial, which uses processes from the module files found in `modules/modules`, imported using include. Channels are used to pass the input and output data between the processes. 
 
-Open `nextflow.config` using a text editor, e.g. `nano nextflow.config`, and define the parameter for the output results directory. Try using baseDir to define the output results path (baseDir can be used as shorthand for the directory where the main workflow script is located)
+Open `nextflow.config` using a text editor, e.g. `nano nextflow.config`, and define the parameter for the output results directory. Try using `${baseDir}` to define the output results path (baseDir can be used as shorthand for the directory where the main workflow script is located)
 
 We will also add a docker profile to the `nextflow.config`:
 ```
