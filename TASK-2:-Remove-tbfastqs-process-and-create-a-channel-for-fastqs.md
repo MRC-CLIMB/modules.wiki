@@ -9,15 +9,14 @@ Open the `main.nf` file in text editor, e.g. `nano main.nf`. Remove the `include
 
 ## Step 2: Add a parameter to the nextflow.config for the input fastq directory
 
-There are 2 pairs of fastqs in `/home/ubuntu/modules/test-pipeline/test-fastqs`. We want to add this directory as a parameter to the `nextflow.config` in the `params{}` declaration. The parameter will take the general form:
+There are 2 pairs of fastqs in `/home/ubuntu/resources/reads`. We want to add this directory as a parameter to the `nextflow.config` in the `params{}` declaration. The parameter will take the general form:
 ```
 PARAM_NAME=/PATH/GLOB_FOR_FASTQS
 ```
 where
 * **PARAM_NAME:** Set a name for the parameter
 
-* **PATH:** Path to the fastqs. Try using baseDir to define the path
-(baseDir can be used as shorthand for the directory where the main workflow script is located)
+* **PATH:** Path to the fastqs.
 
 * **GLOB_FOR_FASTQS:** We need to set a glob pattern for Nextflow to identify the fastqs pairs.
 Hint: Take a look at the example in https://www.nextflow.io/docs/latest/channel.html#fromfilepairs
@@ -25,7 +24,7 @@ Hint: Take a look at the example in https://www.nextflow.io/docs/latest/channel.
 
 ## Step 3: Add a Channel for the input fastqs
 
-In main.nf, add a channel for the input fastqs. In Nextflow, data is passed to processes using channels. An input channel for paired fastqs takes the following general form:
+In `main.nf`, add a channel for the input fastqs. In Nextflow, data is passed to processes using channels. An input channel for paired fastqs takes the following general form:
 ```
 Channel.fromFilePairs(INPUT_PATH, OPTIONS)
        .set{ CHANNEL_NAME }
